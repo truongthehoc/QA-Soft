@@ -15,8 +15,15 @@ Unicode True
 !define APP_EXE "QASoft.Ultrasound.exe"
 !define UNINSTALL_REG_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\QASoftUltrasound"
 
+!ifndef PUBLISH_SOURCE
+  !define PUBLISH_SOURCE "../publish/win-x64"
+!endif
+!ifndef OUT_EXE
+  !define OUT_EXE "../artifacts/QASoft_Ultrasound_Setup_v${APP_VERSION}.exe"
+!endif
+
 Name "${APP_FULL_NAME} v${APP_VERSION}"
-OutFile "../artifacts/QASoft_Ultrasound_Setup_v${APP_VERSION}.exe"
+OutFile "${OUT_EXE}"
 InstallDir "$PROGRAMFILES64\QASoft\Ultrasound"
 InstallDirRegKey HKLM "${UNINSTALL_REG_KEY}" "InstallLocation"
 RequestExecutionLevel admin
@@ -49,15 +56,15 @@ Section "Cài đặt Phần mềm Chính" SecMain
   SetOutPath "$INSTDIR"
   SetOverwrite on
 
-  ; Sao chép toàn bộ tệp chương trình và Runtime .NET 8 tự chứa (Self-Contained)
+  ; Sao chép toàn bộ tệp chương trình
   ; Ngoại trừ thư mục Reports và tệp cấu hình cục bộ để bảo toàn tùy biến của phòng khám
-  File /r /x "Reports" /x "appsettings.local.json" "../publish/win-x64/*"
+  File /r /x "Reports" /x "appsettings.local.json" "${PUBLISH_SOURCE}/*"
 
   ; Tạo thư mục Reports và CHỈ chép mẫu .rdl mặc định nếu máy phòng khám chưa có tệp trùng tên
   CreateDirectory "$INSTDIR\Reports"
   SetOutPath "$INSTDIR\Reports"
   SetOverwrite off
-  File "../publish/win-x64/Reports/*.rdl"
+  File "${PUBLISH_SOURCE}/Reports/*.rdl"
   SetOverwrite on
 
   SetOutPath "$INSTDIR"
