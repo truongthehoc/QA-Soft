@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition"
+        xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <!-- ================= VÙNG NỘI DUNG CHUYÊN MÔN (BÊN TRÁI) ================= -->
+          <Image Name="ImgClinicLogo">
+            <Source>External</Source>
+            <Value>=Parameters!ClinicLogoUri.Value</Value>
+            <Sizing>FitProportional</Sizing>
+            <Top>0.1cm</Top>
+            <Left>0.1cm</Left>
+            <Height>1.6cm</Height>
+            <Width>1.8cm</Width>
+            <Visibility>
+              <Hidden>= (Parameters!ClinicLogoUri.Value = "")</Hidden>
+            </Visibility>
+            <Style>
+              <Border><Style>None</Style></Border>
+            </Style>
+          </Image>
+
+          <Textbox Name="TxtClinicHeader">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!ClinicName.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>10.5pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>#0B4F6C</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>="Đ/c: " &amp; Parameters!ClinicAddress.Value &amp; "  |  ĐT: " &amp; Parameters!ClinicPhone.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>8.5pt</FontSize>
+                      <Color>#333333</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.1cm</Top>
+            <Left>2.0cm</Left>
+            <Height>1.4cm</Height>
+            <Width>14.3cm</Width>
+            <ZIndex>1</ZIndex>
+            <Style />
+          </Textbox>
+
+          <Textbox Name="TxtReportTitle">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>PHIẾU KẾT QUẢ SIÊU ÂM</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>14.5pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>#0A369D</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!ServiceName.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>10pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>#1B4965</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.6cm</Top>
+            <Left>0.1cm</Left>
+            <Height>1.3cm</Height>
+            <Width>16.2cm</Width>
+            <ZIndex>2</ZIndex>
+            <Style>
+              <TopBorder>
+                <Color>#0B4F6C</Color>
+                <Style>Solid</Style>
+                <Width>1pt</Width>
+              </TopBorder>
+              <PaddingTop>3pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="TxtPatientInfoBox">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>="Họ và tên: "</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize></Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=Parameters!PatientName.Value</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>9.5pt</FontSize><FontWeight>Bold</FontWeight></Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>="  |  Tuổi: " &amp; Parameters!PatientAge.Value &amp; "  |  Giới: " &amp; Parameters!PatientGender.Value</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>="Mã BN: " &amp; Parameters!PatientCode.Value &amp; "  |  Mã phiếu: " &amp; Parameters!VisitCode.Value &amp; "  |  SĐT: " &amp; Parameters!PatientPhone.Value</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>="Địa chỉ: " &amp; Parameters!PatientAddress.Value &amp; "  |  Lâm sàng: " &amp; Parameters!ClinicalDiagnosis.Value</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.0cm</Top>
+            <Left>0.1cm</Left>
+            <Height>1.9cm</Height>
+            <Width>16.2cm</Width>
+            <ZIndex>3</ZIndex>
+            <Style>
+              <Border><Color>#CBD5E1</Color><Style>Solid</Style><Width>0.75pt</Width></Border>
+              <BackgroundColor>#F8FAFC</BackgroundColor>
+              <PaddingLeft>5pt</PaddingLeft>
+              <PaddingRight>5pt</PaddingRight>
+              <PaddingTop>3pt</PaddingTop>
+              <PaddingBottom>3pt</PaddingBottom>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="TxtFindingsHeading">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>MÔ TẢ HÌNH ẢNH SIÊU ÂM:</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>9.5pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <TextDecoration>Underline</TextDecoration>
+                      <Color>#0B4F6C</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.05cm</Top>
+            <Left>0.1cm</Left>
+            <Height>0.5cm</Height>
+            <Width>16.2cm</Width>
+            <ZIndex>4</ZIndex>
+            <Style />
+          </Textbox>
+
+          <Textbox Name="TxtFindingsBody">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>false</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!FindingsContent.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>9.5pt</FontSize>
+                      <Color>#111827</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><LineHeight>13.5pt</LineHeight></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.6cm</Top>
+            <Left>0.1cm</Left>
+            <Height>7.3cm</Height>
+            <Width>16.2cm</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="TxtConclusionBox">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>="KẾT LUẬN: " &amp; Parameters!ConclusionContent.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>9.5pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>#991B1B</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=IIF(Parameters!RecommendationContent.Value = "", "", "Đề nghị: " &amp; Parameters!RecommendationContent.Value)</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>8.5pt</FontSize>
+                      <FontStyle>Italic</FontStyle>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>13.1cm</Top>
+            <Left>0.1cm</Left>
+            <Height>2.1cm</Height>
+            <Width>16.2cm</Width>
+            <ZIndex>6</ZIndex>
+            <Style>
+              <Border><Color>#FCA5A5</Color><Style>Solid</Style><Width>1pt</Width></Border>
+              <BackgroundColor>#FEF2F2</BackgroundColor>
+              <PaddingLeft>5pt</PaddingLeft>
+              <PaddingRight>5pt</PaddingRight>
+              <PaddingTop>4pt</PaddingTop>
+              <PaddingBottom>4pt</PaddingBottom>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="TxtDoctorSignature">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!VisitDateText.Value</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontStyle>Italic</FontStyle></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>BÁC SĨ SIÊU ÂM</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>9.5pt</FontSize><FontWeight>Bold</FontWeight></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=" "</Value>
+                    <Style><FontSize>18pt</FontSize></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!DoctorName.Value</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#0B4F6C</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>15.4cm</Top>
+            <Left>8.8cm</Left>
+            <Height>3.3cm</Height>
+            <Width>7.5cm</Width>
+            <ZIndex>7</ZIndex>
+            <Style />
+          </Textbox>
+
+          <!-- ================= VÙNG HÌNH ẢNH SIÊU ÂM (BÊN PHẢI - LƯỚI 2x2 = 4 ẢNH) ================= -->
+          <Textbox Name="TxtImageZoneHeader">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>HÌNH ẢNH MINH HỌA SIÊU ÂM (4 KHUNG)</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>9.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#0B4F6C</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.1cm</Top>
+            <Left>16.6cm</Left>
+            <Height>0.65cm</Height>
+            <Width>11.3cm</Width>
+            <ZIndex>8</ZIndex>
+            <Style>
+              <BackgroundColor>#E0F2FE</BackgroundColor>
+              <Border><Color>#7DD3FC</Color><Style>Solid</Style><Width>0.75pt</Width></Border>
+              <PaddingTop>3pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <!-- Ảnh 1 (Trên - Trái) -->
+          <Image Name="ImgUltrasound1">
+            <Source>External</Source>
+            <Value>=Parameters!Image1Uri.Value</Value>
+            <Sizing>FitProportional</Sizing>
+            <Top>0.95cm</Top>
+            <Left>16.6cm</Left>
+            <Height>7.3cm</Height>
+            <Width>5.5cm</Width>
+            <ZIndex>9</ZIndex>
+            <Visibility><Hidden>= (Parameters!Image1Uri.Value = "")</Hidden></Visibility>
+            <Style><Border><Color>#94A3B8</Color><Style>Solid</Style><Width>0.75pt</Width></Border></Style>
+          </Image>
+          <Textbox Name="TxtImage1Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!Image1Caption.Value</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontStyle>Italic</FontStyle></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>8.3cm</Top>
+            <Left>16.6cm</Left>
+            <Height>0.55cm</Height>
+            <Width>5.5cm</Width>
+            <ZIndex>10</ZIndex>
+            <Style />
+          </Textbox>
+
+          <!-- Ảnh 2 (Trên - Phải) -->
+          <Image Name="ImgUltrasound2">
+            <Source>External</Source>
+            <Value>=Parameters!Image2Uri.Value</Value>
+            <Sizing>FitProportional</Sizing>
+            <Top>0.95cm</Top>
+            <Left>22.4cm</Left>
+            <Height>7.3cm</Height>
+            <Width>5.5cm</Width>
+            <ZIndex>11</ZIndex>
+            <Visibility><Hidden>= (Parameters!Image2Uri.Value = "")</Hidden></Visibility>
+            <Style><Border><Color>#94A3B8</Color><Style>Solid</Style><Width>0.75pt</Width></Border></Style>
+          </Image>
+          <Textbox Name="TxtImage2Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!Image2Caption.Value</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontStyle>Italic</FontStyle></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>8.3cm</Top>
+            <Left>22.4cm</Left>
+            <Height>0.55cm</Height>
+            <Width>5.5cm</Width>
+            <ZIndex>12</ZIndex>
+            <Style />
+          </Textbox>
+
+          <!-- Ảnh 3 (Dưới - Trái) -->
+          <Image Name="ImgUltrasound3">
+            <Source>External</Source>
+            <Value>=Parameters!Image3Uri.Value</Value>
+            <Sizing>FitProportional</Sizing>
+            <Top>9.2cm</Top>
+            <Left>16.6cm</Left>
+            <Height>7.3cm</Height>
+            <Width>5.5cm</Width>
+            <ZIndex>13</ZIndex>
+            <Visibility><Hidden>= (Parameters!Image3Uri.Value = "")</Hidden></Visibility>
+            <Style><Border><Color>#94A3B8</Color><Style>Solid</Style><Width>0.75pt</Width></Border></Style>
+          </Image>
+          <Textbox Name="TxtImage3Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!Image3Caption.Value</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontStyle>Italic</FontStyle></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>16.55cm</Top>
+            <Left>16.6cm</Left>
+            <Height>0.55cm</Height>
+            <Width>5.5cm</Width>
+            <ZIndex>14</ZIndex>
+            <Style />
+          </Textbox>
+
+          <!-- Ảnh 4 (Dưới - Phải) -->
+          <Image Name="ImgUltrasound4">
+            <Source>External</Source>
+            <Value>=Parameters!Image4Uri.Value</Value>
+            <Sizing>FitProportional</Sizing>
+            <Top>9.2cm</Top>
+            <Left>22.4cm</Left>
+            <Height>7.3cm</Height>
+            <Width>5.5cm</Width>
+            <ZIndex>15</ZIndex>
+            <Visibility><Hidden>= (Parameters!Image4Uri.Value = "")</Hidden></Visibility>
+            <Style><Border><Color>#94A3B8</Color><Style>Solid</Style><Width>0.75pt</Width></Border></Style>
+          </Image>
+          <Textbox Name="TxtImage4Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!Image4Caption.Value</Value>
+                    <Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontStyle>Italic</FontStyle></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>16.55cm</Top>
+            <Left>22.4cm</Left>
+            <Height>0.55cm</Height>
+            <Width>5.5cm</Width>
+            <ZIndex>16</ZIndex>
+            <Style />
+          </Textbox>
+        </ReportItems>
+        <Height>19.0cm</Height>
+        <Style />
+      </Body>
+      <Width>28.0cm</Width>
+      <Page>
+        <PageHeight>21cm</PageHeight>
+        <PageWidth>29.7cm</PageWidth>
+        <LeftMargin>0.8cm</LeftMargin>
+        <RightMargin>0.8cm</RightMargin>
+        <TopMargin>0.8cm</TopMargin>
+        <BottomMargin>0.8cm</BottomMargin>
+        <ColumnSpacing>0.13cm</ColumnSpacing>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="ClinicName"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>ClinicName</Prompt></ReportParameter>
+    <ReportParameter Name="ClinicAddress"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>ClinicAddress</Prompt></ReportParameter>
+    <ReportParameter Name="ClinicPhone"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>ClinicPhone</Prompt></ReportParameter>
+    <ReportParameter Name="ClinicLogoUri"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>ClinicLogoUri</Prompt></ReportParameter>
+    <ReportParameter Name="PatientCode"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>PatientCode</Prompt></ReportParameter>
+    <ReportParameter Name="PatientName"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>PatientName</Prompt></ReportParameter>
+    <ReportParameter Name="PatientAge"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>PatientAge</Prompt></ReportParameter>
+    <ReportParameter Name="PatientGender"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>PatientGender</Prompt></ReportParameter>
+    <ReportParameter Name="PatientPhone"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>PatientPhone</Prompt></ReportParameter>
+    <ReportParameter Name="PatientAddress"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>PatientAddress</Prompt></ReportParameter>
+    <ReportParameter Name="VisitCode"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>VisitCode</Prompt></ReportParameter>
+    <ReportParameter Name="VisitDateText"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>VisitDateText</Prompt></ReportParameter>
+    <ReportParameter Name="ServiceName"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>ServiceName</Prompt></ReportParameter>
+    <ReportParameter Name="ClinicalDiagnosis"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>ClinicalDiagnosis</Prompt></ReportParameter>
+    <ReportParameter Name="FindingsContent"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>FindingsContent</Prompt></ReportParameter>
+    <ReportParameter Name="ConclusionContent"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>ConclusionContent</Prompt></ReportParameter>
+    <ReportParameter Name="RecommendationContent"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>RecommendationContent</Prompt></ReportParameter>
+    <ReportParameter Name="DoctorName"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>DoctorName</Prompt></ReportParameter>
+    <ReportParameter Name="Image1Uri"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>Image1Uri</Prompt></ReportParameter>
+    <ReportParameter Name="Image1Caption"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>Image1Caption</Prompt></ReportParameter>
+    <ReportParameter Name="Image2Uri"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>Image2Uri</Prompt></ReportParameter>
+    <ReportParameter Name="Image2Caption"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>Image2Caption</Prompt></ReportParameter>
+    <ReportParameter Name="Image3Uri"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>Image3Uri</Prompt></ReportParameter>
+    <ReportParameter Name="Image3Caption"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>Image3Caption</Prompt></ReportParameter>
+    <ReportParameter Name="Image4Uri"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>Image4Uri</Prompt></ReportParameter>
+    <ReportParameter Name="Image4Caption"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>Image4Caption</Prompt></ReportParameter>
+  </ReportParameters>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+</Report>

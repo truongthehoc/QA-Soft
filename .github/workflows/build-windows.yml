@@ -1,0 +1,41 @@
+name: Build Windows Desktop (.exe & Installer)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-package:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore & Run Automated Tests (including RDL -> PDF rendering)
+        run: dotnet test QA-Soft.sln -c Release --verbosity normal
+
+      - name: Publish Self-Contained Windows x64 Executables & Auto-Update ZIP
+        shell: pwsh
+        run: ./scripts/publish-win-x64.ps1 -Version "1.3.0" -SelfContained
+
+      - name: Compile Windows Installer (.exe) via Inno Setup
+        shell: pwsh
+        run: |
+          iscc "installer\QASoft_Setup.iss"
+
+      - name: Upload Windows Installer & Auto-Update Package Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: QASoft-Ultrasound-Windows-v1.3.0
+          path: |
+            artifacts/installer/*.exe
+            artifacts/*.zip

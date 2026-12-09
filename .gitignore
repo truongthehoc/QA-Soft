@@ -1,0 +1,25 @@
+## .NET / Visual Studio
+bin/
+obj/
+out/
+publish/
+artifacts/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.nupkg
+*.snupkg
+
+## Local Configuration & Runtime Data
+appsettings.local.json
+Config/appsettings.local.json
+SieuAm_Data/
+*.log
+temp_updates/
+
+## OS Files
+.DS_Store
+Thumbs.db
