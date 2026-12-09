@@ -2,7 +2,7 @@
 set -euo pipefail
 
 VERSION="${1:-1.3.0}"
-SELF_CONTAINED="${2:-false}"
+SELF_CONTAINED="${2:-true}"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PUBLISH_DIR="$REPO_ROOT/publish/win-x64"
 ARTIFACT_DIR="$REPO_ROOT/artifacts"
@@ -22,5 +22,15 @@ dotnet publish "$REPO_ROOT/src/QASoft.Updater/QASoft.Updater.csproj" \
   -p:Version="$VERSION" \
   -o "$PUBLISH_DIR"
 
-echo "==> Hoàn tất xuất bản tệp .exe Windows tại: $PUBLISH_DIR"
-ls -lh "$PUBLISH_DIR"/QASoft.*.exe "$PUBLISH_DIR"/Reports/*.rdl
+if command -v zip >/dev/null 2>&1; then
+  echo "==> 3. Packaging Auto-Update ZIP..."
+  (cd "$PUBLISH_DIR" && zip -rq "$ARTIFACT_DIR/QASoft_Update_v${VERSION}.zip" .)
+fi
+
+if command -v makensis >/dev/null 2>&1; then
+  echo "==> 4. Compiling Windows Installer (.exe) via NSIS..."
+  makensis "$REPO_ROOT/installer/QASoft_Setup.nsi"
+fi
+
+echo "==> Hoàn tất đóng gói tại: $ARTIFACT_DIR"
+ls -lh "$ARTIFACT_DIR" || true

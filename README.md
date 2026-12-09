@@ -24,7 +24,8 @@ QA-Soft/
 ├── tests/
 │   └── QASoft.Tests/                   # Bộ kiểm thử tự động xUnit (sinh mã, lưu trữ Local, RDL->PDF, Updater)
 ├── installer/
-│   ├── QASoft_Setup.iss                # Kịch bản đóng gói bộ cài đặt Windows chuẩn (.exe) bằng Inno Setup
+│   ├── QASoft_Setup.nsi                # Kịch bản đóng gói bộ cài Windows (.exe) đa nền tảng bằng NSIS 3 Unicode
+│   ├── QASoft_Setup.iss                # Kịch bản đóng gói bộ cài Windows (.exe) thay thế bằng Inno Setup 6
 │   └── version.sample.json             # Mẫu tệp manifest kiểm tra Force Auto-Update trên Hosting
 └── scripts/
     ├── publish-win-x64.ps1             # Script xuất bản .exe & gói ZIP cập nhật kèm mã SHA-256 (Windows)
