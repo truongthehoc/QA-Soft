@@ -1,0 +1,9 @@
+{
+  "versionNumber": "1.3.0",
+  "isMandatory": true,
+  "minSupportedVersion": "1.3.0",
+  "downloadUrl": "https://github.com/truongthehoc/QA-Soft/raw/release-binaries/QASoft_Update_v1.3.0.zip",
+  "sha256Checksum": "40d7d47f8f6fe4b14508a97b91a3fb8b7ab9cebdf28c09a69546aa909e307eeb",
+  "releaseNotes": "- Phát hành QA-Soft Siêu âm v1.3.0 theo kiến trúc Hybrid Storage (Text trên MySQL + Hình ảnh & PDF tự sinh cây thư mục tại Local).\n- Hỗ trợ Report đôi (.rdl) 2 ảnh và 4 ảnh chỉnh sửa trực tiếp không cần biên dịch lại.\n- Tự động sinh Mã bệnh nhân theo tham số & cơ chế Force Auto-Update bảo toàn cấu hình và mẫu .rdl.",
+  "publishedAt": "2026-12-09T15:30:00Z"
+}
